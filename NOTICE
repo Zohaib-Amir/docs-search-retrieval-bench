@@ -1,0 +1,14 @@
+fixtures/cases.json contains text and labels from supabase/evals
+(https://github.com/supabase/evals), commit 56dbb44b4a0c3750fd47c9747d3677fb9e11f775,
+Copyright 2026 Supabase, licensed under the Apache License, Version 2.0.
+A copy of that license is in LICENSE-supabase-evals.
+
+Changes made: from each evals/docs-nav/*/PROMPT.md only the situation paragraph is kept
+(the persona frame and closing instruction are dropped); from each evals/docs/*/PROMPT.md
+the "Read the guide ..." sentence and the REFERENCE block are dropped. Whitespace is
+collapsed. GROUP, TARGETS and CONTROL_TARGETS (from EVAL.ts) and the REFERENCE url are
+copied as they are.
+
+fixtures/llms.txt is a snapshot of https://supabase.com/llms.txt and
+fixtures/searchdocs.json holds responses from https://supabase.com/docs/api/graphql,
+both kept so the benchmark can be re-scored offline.

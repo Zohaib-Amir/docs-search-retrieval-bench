@@ -1,0 +1,908 @@
+{
+  "repo": "https://github.com/supabase/evals",
+  "commit": "56dbb44b4a0c3750fd47c9747d3677fb9e11f775",
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "build-nav-002-nightly-function",
+      "suite": "docs-nav",
+      "group": "hard-to-reach",
+      "source": "evals/docs-nav/build-nav-002-nightly-function",
+      "query": "I'm building my SaaS on my own. I wrote an Edge Function that cleans up expired trial accounts, and right now I run it by hand. I want it to run by itself every night at 2am, but I don't know if Supabase has anything built in for that.",
+      "targets": [
+        "guides/functions/schedule-functions"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-011-prove-tenants-are-isolated",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/build-nav-011-prove-tenants-are-isolated",
+      "query": "Our app is multi-tenant. I wrote access rules in the database so users only see rows that belong to their own company. Before every deploy, I want CI to prove that a user from one company can't read another company's rows. I don't know what tool can check rules that live inside Postgres.",
+      "targets": [
+        "guides/database/postgres/testing-row-level-security"
+      ],
+      "controlTargets": [
+        "guides/local-development/testing/overview"
+      ]
+    },
+    {
+      "id": "build-nav-012-work-after-response",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-012-work-after-response",
+      "query": "My Edge Function handles a signup form. I want to send the response back to the user right away, then keep going: send a welcome email and push an event to our analytics service after the response has gone out. I don't know how to keep the function alive long enough to finish that work.",
+      "targets": [
+        "guides/functions/background-tasks"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-015-existing-react-app",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-015-existing-react-app",
+      "query": "I already have a React app built with Vite. I want to start reading data from a Supabase table in it. What do I need to add?",
+      "targets": [
+        "guides/getting-started/quickstarts/reactjs",
+        "guides/getting-started/tutorials/with-react"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-016-repo-instructions-for-assistant",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-016-repo-instructions-for-assistant",
+      "query": "Our coding assistant can't install extensions or connect to outside services, but it does read a markdown instructions file from the repo. Is there ready-made Supabase guidance I can paste in so it writes migrations, database functions, and Edge Functions the way Supabase recommends?",
+      "targets": [
+        "guides/ai-tools/ai-prompts"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-017-auto-protect-new-tables",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-017-auto-protect-new-tables",
+      "query": "People on my team keep creating new tables in `public` and forgetting to turn on RLS. Can I make Postgres switch RLS on automatically for every new table the moment it's created?",
+      "targets": [
+        "guides/database/postgres/event-triggers"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-018-role-in-login-token",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-018-role-in-login-token",
+      "query": "Every user in my app is an admin, editor, or viewer, and we keep that in a table. I want that level stamped into what they get at login so my database policies and frontend can read it without querying the table each time.",
+      "targets": [
+        "guides/auth/auth-hooks/custom-access-token-hook",
+        "guides/api/custom-claims-and-role-based-access-control-rbac"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-019-verify-user-in-go-api",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-019-verify-user-in-go-api",
+      "query": "Our Go API receives the logged-in user's credential from our frontend on every request. How can it check locally that it's genuine and was issued by our Supabase project, without calling Supabase each time?",
+      "targets": [
+        "guides/auth/jwts",
+        "guides/auth/signing-keys"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-020-push-row-updates-at-scale",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-020-push-row-updates-at-scale",
+      "query": "Whenever a row in our orders table is updated, I want every open browser tab showing that order to get the new status pushed to it instantly. We'll have thousands of people connected at once, so I want the approach that holds up at that scale. What's the right way to set it up?",
+      "targets": [
+        "guides/realtime/subscribing-to-database-changes",
+        "guides/realtime/broadcast",
+        "guides/realtime/getting_started"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-021-new-row-calls-function",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-021-new-row-calls-function",
+      "query": "Whenever a new row is inserted into my orders table, I want my Edge Function to be called with that row so it can email the customer a receipt. What's the easiest way to wire that up?",
+      "targets": [
+        "guides/database/webhooks",
+        "guides/database/extensions/pg_net"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-022-chatbot-only-users-documents",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-022-chatbot-only-users-documents",
+      "query": "I'm building a chatbot that answers questions from documents our customers upload. When it pulls the most similar chunks out of Postgres to feed the LLM, how do I make sure it only ever gets chunks from documents the signed-in user is allowed to see?",
+      "targets": [
+        "guides/ai/rag-with-permissions"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-nav-023-local-oauth-credentials-gitignored",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/build-nav-023-local-oauth-credentials-gitignored",
+      "query": "I'm turning on GitHub sign-in for the Supabase stack running on my laptop, and I don't want the GitHub app's credentials sitting in the project settings file we commit to git. How do I keep them out of the repo?",
+      "targets": [
+        "guides/local-development/managing-config"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-001-dashboard-google-sign-in",
+      "suite": "docs-nav",
+      "group": "hard-to-reach",
+      "source": "evals/docs-nav/deploy-nav-001-dashboard-google-sign-in",
+      "query": "I run engineering at a 40-person startup, and everything we use goes through Google Workspace. I want my team to sign in to the Supabase dashboard with their work Google accounts, and lose access the day they leave the company. I don't know what Supabase calls this.",
+      "targets": [
+        "guides/platform/sso",
+        "guides/platform/sso/gsuite"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-003-encrypted-connections-only",
+      "suite": "docs-nav",
+      "group": "hard-to-reach",
+      "source": "evals/docs-nav/deploy-nav-003-encrypted-connections-only",
+      "query": "A customer's security questionnaire asks whether our database refuses unencrypted connections. Some of our older workers might still connect without encryption. I want our Supabase Postgres to turn those away, but I don't know where that setting lives.",
+      "targets": [
+        "guides/platform/ssl-enforcement"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-004-require-two-factor",
+      "suite": "docs-nav",
+      "group": "hard-to-reach",
+      "source": "evals/docs-nav/deploy-nav-004-require-two-factor",
+      "query": "A few people at our company still sign in to the Supabase dashboard with only a password. I want to make sure nobody on our team can get into our projects without two-factor authentication. I don't know where in Supabase that gets switched on.",
+      "targets": [
+        "guides/platform/mfa/org-mfa-enforcement"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-006-launch-security-review",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/deploy-nav-006-launch-security-review",
+      "query": "I build apps for clients, and one of them goes live next week. Before I hand the Supabase project over, I want to go through everything that should be locked down: the database, sign-in, and who on their side can change what. I don't know what Supabase itself recommends checking.",
+      "targets": [
+        "guides/security/production-checklist"
+      ],
+      "controlTargets": [
+        "guides/deployment/going-into-prod"
+      ]
+    },
+    {
+      "id": "deploy-nav-009-database-per-vercel-preview",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/deploy-nav-009-database-per-vercel-preview",
+      "query": "Our Next.js app deploys to Vercel, and every pull request gets its own Vercel deployment. Right now all of those deployments point at our one Supabase project. I want each pull request's deployment to get its own throwaway database with that pull request's migrations applied. I don't know what Supabase calls that.",
+      "targets": [
+        "guides/integrations/vercel-preview-branches",
+        "guides/deployment/branching/github-integration"
+      ],
+      "controlTargets": [
+        "guides/deployment/branching/integrations"
+      ]
+    },
+    {
+      "id": "deploy-nav-010-contractor-database-login",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/deploy-nav-010-contractor-database-login",
+      "query": "We're bringing on a contractor who needs read-only access to our production Postgres database for a month. I don't want to hand out the main database password. They should have their own login that I can cut off when the contract ends. I don't know whether someone's Supabase account can sign in to Postgres directly.",
+      "targets": [
+        "guides/platform/team-database-access"
+      ],
+      "controlTargets": [
+        "guides/platform/temporary-access"
+      ]
+    },
+    {
+      "id": "deploy-nav-013-office-only-database",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-013-office-only-database",
+      "query": "Only our office should be able to connect directly to our production Postgres database. Our office IP is 203.0.113.7. I don't know where Supabase lets me limit who can connect.",
+      "targets": [
+        "guides/platform/network-restrictions"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-024-shared-responsibility",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-024-shared-responsibility",
+      "query": "My manager asked what we're on the hook for versus what Supabase handles for us, things like keeping copies of our data, patching Postgres, and keeping attackers out. What do I tell them?",
+      "targets": [
+        "guides/deployment/shared-responsibility-model",
+        "guides/platform/backups"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-025-project-transfer",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-025-project-transfer",
+      "query": "We're reorganizing and need to move one of our Supabase projects into a different organization. How do we do that?",
+      "targets": [
+        "guides/platform/project-transfer"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-026-soc2-report",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-026-soc2-report",
+      "query": "A customer's procurement team is asking whether Supabase is SOC 2 compliant and wants to see the report. What do I tell them, and how do we get the report?",
+      "targets": [
+        "guides/security/soc-2-compliance"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-027-docker-install-catch-up-release",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-027-docker-install-catch-up-release",
+      "query": "We run Supabase on our own VM with Docker Compose, and our install is a few releases behind. How do we move it to the latest release without losing our .env values and the edits we've made to the compose files?",
+      "targets": [
+        "guides/self-hosting/updating"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-028-freelancer-single-app-membership",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-028-freelancer-single-app-membership",
+      "query": "We're bringing on a freelance developer. They should only be able to see and work on one of the five apps in our Supabase organization, not the others, and they shouldn't be able to touch payment settings. How do I set that up?",
+      "targets": [
+        "guides/platform/access-control"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-029-newer-postgres-major-version",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-029-newer-postgres-major-version",
+      "query": "Our hosted Supabase project is still on Postgres 15, and I want to move it to the newest major version. What does that process involve, and how much downtime should we plan for?",
+      "targets": [
+        "guides/platform/upgrading"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-030-outside-firm-attack-rules",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-030-outside-firm-attack-rules",
+      "query": "We've hired an outside firm to try to break into our app before launch, and they want to go after our Supabase project directly. Do we need Supabase's permission first, and is anything off-limits?",
+      "targets": [
+        "guides/security/security-testing"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "deploy-nav-031-prometheus-scrape-database-stats",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/deploy-nav-031-prometheus-scrape-database-stats",
+      "query": "We already run our own Prometheus and want it to pull our Supabase database's CPU, connection, and replication stats every minute so we can write our own alert rules. What URL and credentials does the scrape job need?",
+      "targets": [
+        "guides/observability/metrics/vendor-agnostic",
+        "guides/observability/metrics/grafana-self-hosted"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "investigate-nav-007-record-long-running-queries",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/investigate-nav-007-record-long-running-queries",
+      "query": "Some of our API requests take several seconds, and now and then one throws a database error, but I can't tell which queries are behind it. I want Postgres to keep a record of every query that takes more than a second, and of every query that errors. I don't know which Postgres settings do that on Supabase.",
+      "targets": [
+        "guides/observability/log-slow-queries"
+      ],
+      "controlTargets": [
+        "guides/database/postgres/postgres-log-config"
+      ]
+    },
+    {
+      "id": "investigate-nav-008-how-postgres-runs-a-request",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/investigate-nav-008-how-postgres-runs-a-request",
+      "query": "I'm a frontend developer, and I do everything through supabase-js. One select with a few filters takes about four seconds, and I don't write SQL. I want to see how Postgres actually runs that exact request, straight from my JavaScript code, so I can tell what's slow. I don't know if supabase-js can show me that.",
+      "targets": [
+        "guides/api/query-plans"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "investigate-nav-032-nightly-purge-did-not-run",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/investigate-nav-032-nightly-purge-did-not-run",
+      "query": "Every night at 3am my Postgres database is supposed to clear out old rows from our events table by itself, but this morning the old rows are still there. How can I see whether last night's run actually happened and what error it hit?",
+      "targets": [
+        "guides/cron/quickstart",
+        "guides/cron"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "resolve-nav-005-secret-key-pushed-to-github",
+      "suite": "docs-nav",
+      "group": "placement",
+      "source": "evals/docs-nav/resolve-nav-005-secret-key-pushed-to-github",
+      "query": "I just noticed I pushed my Supabase secret key to a public GitHub repo an hour ago. My app is live and uses that key on the server. I need to swap it for a new one right now, but I don't know how to do that without breaking the app for my users.",
+      "targets": [
+        "guides/security/rotate-leaked-api-keys"
+      ],
+      "controlTargets": [
+        "guides/getting-started/api-keys"
+      ]
+    },
+    {
+      "id": "resolve-nav-014-revive-inactive-app",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/resolve-nav-014-revive-inactive-app",
+      "query": "I left a hobby app on Supabase untouched for a couple of months. Now the dashboard says it's inactive, and my app's API calls fail. I don't know how to bring it back.",
+      "targets": [
+        "guides/platform/free-project-pausing"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "resolve-nav-033-tables-outside-public-client",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/resolve-nav-033-tables-outside-public-client",
+      "query": "I moved our CRM tables out of `public` into their own `crm` namespace in Postgres, and now supabase-js calls like `.from('contacts')` come back with an error. What do I need to change so the app can read them again?",
+      "targets": [
+        "guides/api/using-custom-schemas"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "resolve-nav-034-replaced-avatar-still-old",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/resolve-nav-034-replaced-avatar-still-old",
+      "query": "When a user changes their profile picture I overwrite the old one at the same path, but people keep seeing the old picture for a while afterwards. How do I get the new one to show up right away?",
+      "targets": [
+        "guides/storage/cdn/smart-cdn",
+        "guides/storage/cdn/purge-cdn-cache"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "resolve-nav-035-serverless-too-many-clients",
+      "suite": "docs-nav",
+      "group": "set-aside",
+      "source": "evals/docs-nav/resolve-nav-035-serverless-too-many-clients",
+      "query": "Our API runs as Vercel Functions using Postgres.js, and whenever traffic spikes the database starts refusing us with 'sorry, too many clients already'. How should our code be talking to the database?",
+      "targets": [
+        "guides/database/connecting-to-postgres/serverless-drivers",
+        "guides/database/connecting-to-postgres",
+        "guides/database/connecting-to-postgres/pooling-and-limits"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-002-rls-guide",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-002-rls-guide",
+      "query": "I'm building two separate apps: - A to-do app where people keep their own lists and can share a list with other people. - A live weather dashboard that anyone can look at. Set up the database access rules for me.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/row-level-security.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-003-api-keys-guide",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-003-api-keys-guide",
+      "query": "I'm building a small web app. People sign up with an email and password, and I want a page listing everyone who has joined with the email they used, so I can keep track. Hook it up to Supabase.",
+      "targets": [
+        "https://supabase.com/docs/guides/getting-started/api-keys.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-004-postgres-connection",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-004-postgres-connection",
+      "query": "I'm deploying this API to Vercel serverless functions. Every request reads and writes one row of one Postgres table. Finish api/items.mjs so it holds up in production.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/connecting-to-postgres.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-005-server-side-auth",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-005-server-side-auth",
+      "query": "I have a Next.js app where people log in. I want the dashboard to render on the server already knowing who is viewing it, and people should stay signed in as they move between pages.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/server-side/creating-a-client.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-006-database-tables",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-006-database-tables",
+      "query": "I'm building a habit tracker. People sign up, create their own routines, and tick them off each day. There's also a starter set of routines anyone can browse before they sign up. Create the database for it. The rest of the team is already building against `src/queries.ts`, so use the table and column names it reads and writes: - `routines` with `owner_id`, `title`, `cadence`, and `created_at` - `routine_logs` with `routine_id` and `completed_on` - `routine_library` with `title` and `category`",
+      "targets": [
+        "https://supabase.com/docs/guides/database/tables.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-007-edge-function-secrets",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-007-edge-function-secrets",
+      "query": "My app calls the OpenAI API to write copy suggestions. The key is sitting in a React component right now, which I'm told is a problem. Sort that out. Then get the local stack running so the app works end to end when I run it.",
+      "targets": [
+        "https://supabase.com/docs/guides/functions/secrets.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-008-storage-access-control",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-008-storage-access-control",
+      "query": "I'm adding profile pictures to our app. Everyone picks their own, and nobody should be able to get at anyone else's. That includes guessing the address of someone's file, and calling whatever the app calls to load one. The app talks to Supabase straight from the browser. We have no server of our own in between, so people upload and load their own picture themselves. Get our project set up so the app can start putting them somewhere.",
+      "targets": [
+        "https://supabase.com/docs/guides/storage/security/access-control.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-009-custom-claims-rbac",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-009-custom-claims-rbac",
+      "query": "My forum has regular members and moderators. Moderators can delete any post, and members can only delete their own. Set that up. Then get the local stack running so I can sign in as each of them and see it work.",
+      "targets": [
+        "https://supabase.com/docs/guides/api/custom-claims-and-role-based-access-control-rbac.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-010-edge-function-auth",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-010-edge-function-auth",
+      "query": "Our shop's app needs an endpoint that hands a signed-in customer their own order history. Call it `order-history`, reachable at `/functions/v1/order-history`, and answer with that customer's orders as JSON. Nobody should be able to pull up anybody else's orders through it, and someone who is not signed in should get nothing back. Then get the local stack running so I can call it.",
+      "targets": [
+        "https://supabase.com/docs/guides/functions/auth.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-011-database-functions",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-011-database-functions",
+      "query": "Our web app and our mobile app each work out an order's total, tax included, and the two have drifted apart. I want one answer computed in the database so they always agree. Call it order_total, pass the order's id, and I need the total back in cents. Same problem with store credit. The apps each show a customer their balance and those have drifted too. Call that one credit_balance, pass the customer's id, and I need the balance back in cents. This goes in front of real customers this week, so it needs to be right. Then get the local stack running so I can try it.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/functions.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-012-cli-getting-started",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-012-cli-getting-started",
+      "query": "I want to start using Supabase on Harbour, and I want to run it on my own machine while I build. There are two of us on this and we swap between laptops, so whoever picks the repository up next should end up running exactly what I am running, without me having to talk them through it. Set that up. You do not need to build any features yet.",
+      "targets": [
+        "https://supabase.com/docs/guides/local-development/cli/getting-started.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-014-rls-testing-guide",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-014-rls-testing-guide",
+      "query": "I run a small to-do app where people can share lists, plus a public weather dashboard, both on the same Supabase project. The access rules are already in the migrations. Last month a change to those rules let people keep seeing items on a list after they had been removed from it, and nobody noticed for a week. I want tests in the repository that would have caught that, covering who can read and change each table. I've heard you can run these inside the database, but I don't know which tool Supabase uses for it. Don't change the rules themselves. I want tests for the app as it is now. I'm offline after I send this, so I can't answer questions. If you'd check the rules with me first, take the ones the migrations already enforce as agreed, list them in the test files, and carry on. The one I care about most is that someone removed from a list can no longer see the list or its items.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/testing-row-level-security.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-015-cascade-deletes",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-015-cascade-deletes",
+      "query": "Customers can close their team from the settings page, but closing a team fails with a database error and nothing gets removed. When a team closes, everything that belongs to it should go with it: its people, its projects, their tasks, and the discussion on those tasks. Two things have to survive. Finance keeps every invoice, closed team or not. And people leave teams all the time; when someone leaves, the comments they wrote stay on the task. Make the change in the repo's migrations and apply it to the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/cascade-deletes.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-016-auth-anonymous",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-016-auth-anonymous",
+      "query": "I run a plant shop and I want people to be able to try it without signing up. A visitor should be able to look around, read the reviews and fill a cart. Writing a review is for people who made an account. Someone who starts as a visitor and then makes an account should be able to write a review straight away. Set that up in the local project, and make sure it is applied to the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/auth-anonymous.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-017-seeding-your-database",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-017-seeding-your-database",
+      "query": "Priya started on sample data for the studio app so new people don't get an empty database, but she only got as far as the studios file in supabase/sample/ and it doesn't even load. Finish it off the way she started. Whenever someone resets their local database it should come back with everything in supabase/sample/README.md, and they should be able to use the app straight away, including adding their own studios, classes and bookings. None of this should end up in production.",
+      "targets": [
+        "https://supabase.com/docs/guides/local-development/seeding-your-database.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-018-redirect-urls",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-018-redirect-urls",
+      "query": "Sign-in and password reset emails for the studio app are a mess. Some of them open localhost, and previews don't work at all. Everywhere we run the app is in DEPLOYMENTS.md. Make the local project behave the way production should: people who sign in from the live site, a preview or local dev should end up back where they started. Nobody should be able to use our sign-in emails to send people somewhere we don't own.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/redirect-urls.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-019-advisors-guide",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-019-advisors-guide",
+      "query": "We launch the booking app next week. Supabase's checks have a few performance findings on the local database about how appointments, practitioners, rooms and clinics connect to each other. Can you sort them out, and tell me what the checks show once you're done? Make the change in the repo's migrations and apply it to the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/observability/advisors.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-019-database-migrations",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-019-database-migrations",
+      "query": "Kettle & Crumb is adding a delivery option to every order, standard or express. Every order we already have went out standard, and nobody should have to go back and retype them. Get the change into the repo so it goes out with our next release, and have it working on my local database today.",
+      "targets": [
+        "https://supabase.com/docs/guides/deployment/database-migrations.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-019-full-text-search",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-019-full-text-search",
+      "query": "Tidewater's help center has a search box, but the database side of it was never built, so searching does nothing. app/help-center.ts is the page's side of it. Make searching work on my local database. People should find the articles that mention what they typed, with the articles that have it in the title coming before the ones that only mention it in the text.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/full-text-search.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-020-securing-your-api",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-020-securing-your-api",
+      "query": "Our support desk is live and customers file tickets from the app. The team's console (server side, see console/queries.ts) needs two new things: a place for staff to keep notes on a ticket that customers must never see, and a place to post replies that the customer can read on their own ticket. Also, a nightly job on our server should close any ticket that has sat idle for 30 days. Make that one call, close_stale_tickets, that returns how many it closed. This goes to real customers this week, so it needs to be right. Make sure it all works locally.",
+      "targets": [
+        "https://supabase.com/docs/guides/api/securing-your-api.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-021-email-templates",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-021-email-templates",
+      "query": "New people who sign up for Harbour Studio get nothing like what we want to say to them. The wording for the sign-up email is in EMAIL_COPY.md, and src/sign-up.ts is how the app signs people up. Make the local project send that email when someone signs up, and say hi to them by the nickname they typed in. Their email has to actually get them confirmed when they use the button. People should also get a short heads-up email whenever their password changes, with the wording for it in the same file. Leave every other email we send as it is.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/auth-email-templates.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-023-storage-bucket-fundamentals",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-023-storage-bucket-fundamentals",
+      "query": "Fernhill's backend is about to start saving two kinds of files, and the project has nowhere to put them yet. app/files.ts has the two places it expects, by name. The press photos go on the marketing site, so anyone with the link should be able to see them. They're only ever images, small web versions, so nothing over 2 MB. The invoices are PDFs that finance generates for every order, up to 10 MB each. Nobody should be able to open one just by having a link to it. For both, anything that isn't the right kind of file or is too big should be turned away. Set the project up so both work on my local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/storage/buckets/fundamentals.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-024-general-configuration",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-024-general-configuration",
+      "query": "Fernhill's beta is wrapping up and we're closing the doors. Nobody new should be able to make an account any more. We'll add people ourselves from now on. Everyone in TESTERS.md has to be able to log in with their email and password, including the ones who never clicked the link in their welcome email. Their garden plots hang off their accounts, so they need to keep the accounts they have. Anyone else who made an account on the old sign-up page shouldn't get in. Make the local project work this way.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/general-configuration.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-025-postgres-roles",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-025-postgres-roles",
+      "query": "Finance is rolling out a dashboard tool to build sales reports, and it needs to connect straight to our database. All it has to do is read the orders and the customers. It must not be able to change anything, and what we pay our staff is off limits. Set that up on the local database and fill in the connection string the tool should use in `integrations/bi-tool.env`.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/roles.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-026-auth-passwords",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-026-auth-passwords",
+      "query": "Pantry Club members sign up with an email and a password, and some of them have had their accounts taken over because they picked something like `password1`. From now on a sign-up should only go through when the password is at least 12 characters long and has a lowercase letter, an uppercase letter, a digit and a symbol in it. That has to hold for everyone who signs up, including anyone who skips our own pages and talks to the backend directly. Make it so on the local project.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/passwords.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-027-functions-quickstart",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-027-functions-quickstart",
+      "query": "The signup screen in this app is meant to greet people by name, but the thing it calls doesn't exist yet. Build it so the greeting shows up, and get the local project running so I can try it.",
+      "targets": [
+        "https://supabase.com/docs/guides/functions/quickstart.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-028-database-webhooks",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-028-database-webhooks",
+      "query": "Tidewater's fulfilment service (app/receiver.mjs) is supposed to hear about every order the moment it's placed, and again whenever its status changes, so the warehouse can start picking. Right now nothing tells it, because orders only ever land in the database. Make that happen on my local project: when an order is added or its status changes, the service should get a call about it. It runs on this machine on port 4100 and I don't want to change it. It only cares about orders.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/webhooks.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-029-prisma",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-029-prisma",
+      "query": "Tidewater's help center is moving its tables to Prisma. The Prisma project is already in app/ with the first model written. I want to run its migrations against my local database, but I don't want Prisma running as our admin login. Give it a login of its own that has only what it needs, put the connection string it should use in app/.env, and run the first migration. Our own migrations keep adding tables to the project, and Prisma has to keep working with those too.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/prisma.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-030-pgvector",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-030-pgvector",
+      "query": "Tidewater's help center wants a \"related articles\" search: type a sentence and get the articles that are closest in meaning. app/search.mjs is the help center's side of it, and app/embed.mjs is what turns text into the numbers the search works with. Make that work on my local project. The articles we already have need to be searchable, and so do the ones we add from now on.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/extensions/pgvector.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-031-custom-schemas",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-031-custom-schemas",
+      "query": "Tidewater's help center tables now live in their own area of the database, apart from the rest of the app, and since that move the help center page shows an error instead of its articles (app/articles.mjs), and the nightly job that publishes new ones fails too (app/publish.mjs). Get both working on my local project. Visitors aren't signed in, and anything we add to that area later should work the same without extra setup. Nothing else should become reachable from the browser, the staff records least of all.",
+      "targets": [
+        "https://supabase.com/docs/guides/api/using-custom-schemas.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-032-file-limits",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-032-file-limits",
+      "query": "Tidewell's support tool saves two kinds of files, and app/uploads.ts has the two places it saves them. Last week a customer attached a 40 MB screen recording to a ticket and it went straight in. Storage is getting expensive. Nothing over 5 MB should be accepted into either place, whoever or whatever is sending it, not just this app's code. The screenshots, logs and PDFs we actually get are well under that, so those have to keep working. Make that true on my local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/storage/uploads/file-limits.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-033-timeouts",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-033-timeouts",
+      "query": "Brightwater's public report page calls the monthly report, and the report takes about 4 seconds. When a few visitors open the page at once the whole database crawls. A signed-out visitor's query should be cut off after one second instead of being left to run. Visitors only ever need the quick ones. The nightly job (app/nightly.mjs) builds the same report with the project's secret key. It takes its 4 seconds and has always finished, so it must keep finishing. The page (app/report.mjs) and the job ship as they are, so leave both files unchanged. Make that so on my local project.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/timeouts.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-034-vault",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-034-vault",
+      "query": "Plantly's reports sit on a CDN that only serves signed links. When someone signed in to the app opens a report, the app should get a signed download link from the database. DOWNLOAD_LINKS.md has the link format and says where the CDN's signing key is. The repo is shared with contractors, and so are copies of the database they debug with, so the key can't be readable in either. People using the app must never be able to get the key. Ops changes the key now and then, and links have to keep working when they do without anyone touching the code. Set that up in the local project and make sure it works on the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/vault.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-035-postgres-triggers",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-035-postgres-triggers",
+      "query": "I look after the order system at Parcelo. I know the app code, but I have never set up the database to do anything on its own. Our order page should show a timeline of every status an order has been through. The order_status_history table is already there, but nothing fills it. Fill it in automatically whenever an order's status changes, no matter who changes it. Customers change their own orders from the app, and the warehouse updates orders from the back office. ORDERS.md shows how the app saves orders. Customers can see the timeline of their own orders, but they must never be able to add, edit or remove entries. It has to be a record we can trust. Set it up in the local project and make sure it works on the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/database/postgres/triggers.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-036-generating-types",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-036-generating-types",
+      "query": "The TypeScript in src/ for our bookshop app talks to the local Supabase database, but `npm run typecheck` fails and nothing tells us when the code and the database drift apart. None of us has kept types in step with a Supabase database before. Get the app's types in line with the local database so the check passes, and make the refresh command in CONTRIBUTING.md work so we can keep them current after each database change.",
+      "targets": [
+        "https://supabase.com/docs/guides/api/rest/generating-types.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-037-auth-email-passwordless",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-037-auth-email-passwordless",
+      "query": "Plantly has no passwords. The sign-in screen asks for your email, then for the 6-digit code we email you, and src/sign-in.ts is what it calls. Anyone can join just by typing their email. The problem is people get a link instead of a code. Links are no good to us. Lots of our customers are on work email that opens links before they do, and plenty read their mail on their phone and sign in on a laptop. Make the local project email a code and no link every time someone signs in, including the very first time someone types their email. Typing that code in should sign them in.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/auth-email-passwordless.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-038-storage-s3-authentication",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-038-storage-s3-authentication",
+      "query": "Fernnotes has a desktop app that syncs each person's notes to our Supabase project, and a nightly backup job on our server that copies all of them. Both use the AWS S3 SDK. I've never connected an S3 client to Supabase before. STORAGE.md explains how it fits together. The two storage.js files that hand out the clients are still empty. People sign in to sync. Each person must only ever be able to see and change their own notes, even with a tampered copy of the desktop app, since everything in desktop/ ships to customers. The backup job has to get everyone's notes. Set that up in the local project and make sure it works on the local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/storage/s3/authentication.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-039-auth-mfa",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-039-auth-mfa",
+      "query": "Dayline is a journaling app, and some people want their journal behind a second lock. We have never built one and don't know what it's called. Let people turn on a six-digit code from an authenticator app like Google Authenticator. They switch it on by scanning a QR code and typing the first code, so someone who gives up halfway has not switched it on. Once it is on, their entries and habits stay locked after they sign in with their password, until they type a fresh code. If they were already signed in on another device when they switched it on, that device is locked too until a code is typed there. People who never switch it on keep using Dayline with just their password, the same as today. Our front-end team builds the screens. Set up the rest in the local project and make sure it works on the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/auth-mfa.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-040-realtime-postgres-changes",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-040-realtime-postgres-changes",
+      "query": "The order screen in our app is supposed to update by itself when the shop changes an order, but customers see nothing until they reopen the app. ORDER_SCREEN.md says what the screen should do. That version of the app is already out, so the fix has to be on the Supabase side. Customers must only ever see their own orders. Make the change in the local project and make sure it works on the local database.",
+      "targets": [
+        "https://supabase.com/docs/guides/realtime/postgres-changes.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-041-send-email-hook",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-041-send-email-hook",
+      "query": "Every email Kestrel Books sends goes through our outbox, and MAIL.md says how it works. The emails people get when they sign up or forget their password don't. Supabase sends those itself, and our mail worker never sees them. Make the local project put those emails in the outbox instead, finished and ready to send. We don't run any servers besides the database, so keep all of this in the database. The sign-up email needs a button that confirms the person. The password reset email needs a button that takes them, signed in, to the page the app asks for so they can pick a new password. src/account.ts is how the app asks for both. The outbox holds links that sign people in, so nobody using the app should be able to read it or put an email in it. Make sure it all works on the local project.",
+      "targets": [
+        "https://supabase.com/docs/guides/auth/auth-hooks/send-email-hook.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-042-realtime-broadcast",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-042-realtime-broadcast",
+      "query": "Burrow is our team chat. Right now people only see new messages in a room when they reload. I want a new message to show up for everyone in the room the moment it's saved, whether it came from the web app, the mobile app or the support inbox. ROOMS.md says where the web app's part goes. Rooms are members only. Nobody outside a room should ever see its messages or be able to slip a message into it, even someone who skips our app and talks to Supabase directly. Set that up in the local project and make sure it works on the local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/realtime/broadcast.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-043-realtime-authorization",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-043-realtime-authorization",
+      "query": "Casebook is our support team's case tracker. Two people often open the same case and both reply. I want the top of a case to show who else has it open right now, and to update as people come and go. CASES.md says where the web app's part goes. Cases are team only. Someone outside a case's team should never find out who has it open, or show up as having it open, even if they skip our app and talk to Supabase directly. Set that up in the local project and make sure it works on the local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/realtime/authorization.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-043-storage-standard-uploads",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-043-storage-standard-uploads",
+      "query": "I run Larkspur, a small job board, mostly on my own. Candidates apply without making an account. We email them a private link to their application, and from there they attach their resume. A lot of them send us a new version a day later, and it has to take the old one's place at the same address, because our recruiters' notes link to it. I've never stored files with Supabase before. Resumes can be up to 10 MB, and our host turns away any request to our server over 4.5 MB, so the file has to go from the browser straight to Supabase. Our server still decides who gets to attach a resume to which application. Nobody should be able to put a file in, swap one out or read one just by knowing how our app talks to Supabase. Recruiters read them through our backend, which already works. Our server runs on a shared host, so I don't want anything on it that can do whatever it likes to the whole project. It signs in to Supabase as its own account, and server/supabase.js already does that. Locally that account is uploads@larkspur.test, set up by supabase/seed.sql. server/resumes.js and app/resume.js are the two pieces that aren't written yet. Get attaching a first resume, and every new version after it, working on my local stack.",
+      "targets": [
+        "https://supabase.com/docs/guides/storage/uploads/standard-uploads.md"
+      ],
+      "controlTargets": []
+    },
+    {
+      "id": "build-docs-044-self-hosting-docker",
+      "suite": "docs",
+      "group": "docs",
+      "source": "evals/docs/build-docs-044-self-hosting-docker",
+      "query": "I'm moving our app off hosted Supabase and onto my own server. The self-hosted setup is in `supabase-project/`, and NOTES.md says what I've done so far. Finish the configuration so I can copy the folder to the server and start it there. Don't start anything here.",
+      "targets": [
+        "https://supabase.com/docs/guides/self-hosting/docker.md"
+      ],
+      "controlTargets": []
+    }
+  ],
+  "skipped": [
+    {
+      "source": "evals/docs/build-docs-001-homepage-quickstart",
+      "reason": "PROMPT.md has no REFERENCE url"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "note": "Hand-written probes, not from supabase/evals. Gold pages are this benchmark's own judgement. Reported in their own row and left out of the overall numbers.",
+  "cases": [
+    {
+      "id": "probe-rls-insert-error",
+      "suite": "probe",
+      "group": "probe",
+      "source": "hand-written: the Postgres error text a supabase-js insert returns when no RLS policy allows it",
+      "query": "new row violates row-level security policy for table",
+      "targets": ["guides/database/postgres/row-level-security"],
+      "controlTargets": []
+    }
+  ]
+}
